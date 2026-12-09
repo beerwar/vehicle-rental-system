@@ -33,7 +33,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Create Record | Vehicle Rental Information System</title>
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="vendor/bootstrap-5.3.3.min.css">
+    <link rel="stylesheet" href="css/style.css?v=bootstrap-20261209">
     <script src="js/main.js" defer></script>
 </head>
 <body>
@@ -43,7 +44,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <nav aria-label="System navigation">
                 <a href="https://2450121.techxp.me/#case-studies">All case studies</a>
                 <a href="index.php">Records</a>
-                <a href="create.php">Add record</a>
+                <a href="create.php" aria-current="page">Add record</a>
             </nav>
         </div>
     </header>
@@ -67,33 +68,33 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <form method="post" action="create.php">
                 <input type="hidden" name="csrf_token" value="<?= e($_SESSION['csrf_token']) ?>">
                 <p>
-                    <label for="customer_name">Customer Name</label><br>
-                    <input id="customer_name" name="customer_name" type="text" maxlength="100" required
+                    <label class="form-label" for="customer_name">Customer Name</label>
+                    <input class="form-control" id="customer_name" name="customer_name" type="text" maxlength="100" required
                         value="<?= e($values['customer_name']) ?>">
                 </p>
 
                 <p>
-                    <label for="vehicle_plate">Vehicle Plate</label><br>
-                    <input id="vehicle_plate" name="vehicle_plate" type="text" maxlength="20" required
+                    <label class="form-label" for="vehicle_plate">Vehicle Plate</label>
+                    <input class="form-control" id="vehicle_plate" name="vehicle_plate" type="text" maxlength="20" required
                         value="<?= e($values['vehicle_plate']) ?>">
                 </p>
 
                 <p>
-                    <label for="rental_start">Rental Start</label><br>
-                    <input id="rental_start" name="rental_start" type="date" required
+                    <label class="form-label" for="rental_start">Rental Start</label>
+                    <input class="form-control" id="rental_start" name="rental_start" type="date" required
                         value="<?= e($values['rental_start']) ?>">
                 </p>
 
                 <p>
-                    <label for="return_date">Return Date</label><br>
-                    <input id="return_date" name="return_date" type="date" required
+                    <label class="form-label" for="return_date">Return Date</label>
+                    <input class="form-control" id="return_date" name="return_date" type="date" required
                         value="<?= e($values['return_date']) ?>">
                 </p>
 
-                <button type="submit">Create Record</button>
+                <button class="btn" type="submit">Create Record</button>
             </form>
 
-            <p><a href="index.php">Cancel</a></p>
+            <p><a class="btn btn-outline-secondary" href="index.php">Cancel</a></p>
         </div>
         <details class="switcher">
             <summary>Switch case study</summary>

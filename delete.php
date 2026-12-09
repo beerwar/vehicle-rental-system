@@ -35,7 +35,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Delete Record | Vehicle Rental Information System</title>
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="vendor/bootstrap-5.3.3.min.css">
+    <link rel="stylesheet" href="css/style.css?v=bootstrap-20261209">
     <script src="js/main.js" defer></script>
 </head>
 <body>
@@ -75,10 +76,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <input type="hidden" name="csrf_token" value="<?= e($_SESSION['csrf_token']) ?>">
                 <input type="hidden" name="id" value="<?= e($id) ?>">
                 <input type="hidden" name="confirm" value="1">
-                <button type="submit">Confirm Delete</button>
+                <button class="btn" type="submit">Confirm Delete</button>
             </form>
 
-            <p><a href="index.php">Cancel</a></p>
+            <p><a class="btn btn-outline-secondary" href="index.php">Cancel</a></p>
         </div>
         <details class="switcher">
             <summary>Switch case study</summary>

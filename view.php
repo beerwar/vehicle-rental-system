@@ -21,7 +21,8 @@ if (!$record) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Record Details | Vehicle Rental Information System</title>
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="vendor/bootstrap-5.3.3.min.css">
+    <link rel="stylesheet" href="css/style.css?v=bootstrap-20261209">
     <script src="js/main.js" defer></script>
 </head>
 <body>
@@ -54,7 +55,7 @@ if (!$record) {
                 <dt>Return Date</dt>
                 <dd><?= e($record['return_date']) ?></dd>
             </dl>
-            <p><a href="index.php">Back</a></p>
+            <p><a class="btn btn-outline-secondary" href="index.php">Back</a></p>
         </div>
         <details class="switcher">
             <summary>Switch case study</summary>

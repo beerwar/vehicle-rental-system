@@ -12,7 +12,8 @@ $records = $pdo->query('SELECT * FROM rentals ORDER BY id DESC')->fetchAll();
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Vehicle Rental Information System</title>
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="vendor/bootstrap-5.3.3.min.css">
+    <link rel="stylesheet" href="css/style.css?v=bootstrap-20261209">
     <script src="js/main.js" defer></script>
 </head>
 <body>
@@ -21,7 +22,7 @@ $records = $pdo->query('SELECT * FROM rentals ORDER BY id DESC')->fetchAll();
             <a class="brand" href="https://2450121.techxp.me/"><span>AB.</span> Web Systems Archive</a>
             <nav aria-label="System navigation">
                 <a href="https://2450121.techxp.me/#case-studies">All case studies</a>
-                <a href="index.php">Records</a>
+                <a href="index.php" aria-current="page">Records</a>
                 <a href="create.php">Add record</a>
             </nav>
         </div>
@@ -34,7 +35,7 @@ $records = $pdo->query('SELECT * FROM rentals ORDER BY id DESC')->fetchAll();
                 <h1>Vehicle Rental Information System</h1>
                 <p class="subtitle">Browse, search and manage sample records.</p>
             </div>
-            <a class="button" href="create.php">+ Add New</a>
+            <a class="btn button" href="create.php">+ Add New</a>
         </div>
 
         <?php if ($notice !== ''): ?>
@@ -46,15 +47,15 @@ $records = $pdo->query('SELECT * FROM rentals ORDER BY id DESC')->fetchAll();
         <?php else: ?>
         <div class="toolbar" id="record-tools" hidden>
             <div class="search-field">
-                <label for="record-search">Search records</label>
-                <input type="search" id="record-search" placeholder="Search any field">
+                <label class="form-label" for="record-search">Search records</label>
+                <input class="form-control" type="search" id="record-search" placeholder="Search any field">
             </div>
-            <button type="button" class="clear-button" id="record-clear">Clear</button>
+            <button type="button" class="btn clear-button" id="record-clear">Clear</button>
             <p class="record-count" id="record-count" aria-live="polite"></p>
             <p class="hint">Click a column heading to sort.</p>
         </div>
-        <div class="table-wrap" tabindex="0" role="region" aria-label="Record list, scroll horizontally on small screens">
-            <table id="records">
+        <div class="table-responsive table-wrap" tabindex="0" role="region" aria-label="Record list, scroll horizontally on small screens">
+            <table class="table table-striped table-hover align-middle" id="records">
                 <caption>Sample records. Use fictional information in this demo.</caption>
                 <thead>
                     <tr>
@@ -75,9 +76,9 @@ $records = $pdo->query('SELECT * FROM rentals ORDER BY id DESC')->fetchAll();
                             <td><?= e($record['rental_start']) ?></td>
                             <td><?= e($record['return_date']) ?></td>
                             <td>
-                                <a href="view.php?id=<?= e($record['id']) ?>">View</a>
-                                <a href="edit.php?id=<?= e($record['id']) ?>">Edit</a>
-                                <a href="delete.php?id=<?= e($record['id']) ?>">Delete</a>
+                                <a class="btn btn-sm record-action" href="view.php?id=<?= e($record['id']) ?>">View</a>
+                                <a class="btn btn-sm record-action" href="edit.php?id=<?= e($record['id']) ?>">Edit</a>
+                                <a class="btn btn-sm record-action action-delete" href="delete.php?id=<?= e($record['id']) ?>">Delete</a>
                             </td>
                         </tr>
                     <?php endforeach; ?>
