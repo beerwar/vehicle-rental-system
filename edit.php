@@ -37,6 +37,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $values['id'] = $id;
         $stmt = $pdo->prepare('UPDATE rentals SET customer_name = :customer_name, vehicle_plate = :vehicle_plate, rental_start = :rental_start, return_date = :return_date WHERE id = :id');
         $stmt->execute($values);
+        $_SESSION['notice'] = 'Record updated.';
         redirectToList();
     }
 }
@@ -47,48 +48,83 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Edit Record | Vehicle Rental Information System</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/main.js" defer></script>
 </head>
 <body>
-    <h1>Edit Record</h1>
+    <header class="topbar">
+        <div class="shell">
+            <a class="brand" href="https://2450121.techxp.me/"><span>AB.</span> Web Systems Archive</a>
+            <nav aria-label="System navigation">
+                <a href="https://2450121.techxp.me/#case-studies">All case studies</a>
+                <a href="index.php">Records</a>
+                <a href="create.php">Add record</a>
+            </nav>
+        </div>
+    </header>
 
-    <?php if ($errors): ?>
-        <ul>
-            <?php foreach ($errors as $error): ?>
-                <li><?= e($error) ?></li>
-            <?php endforeach; ?>
-        </ul>
-    <?php endif; ?>
+    <main class="shell">
+        <p class="eyebrow">Vehicle Rental Information System</p>
+        <div class="page-heading">
+            <h1>Edit Record</h1>
+        </div>
+        <div class="form-panel">
 
-    <form method="post" action="edit.php">
-        <input type="hidden" name="csrf_token" value="<?= e($_SESSION['csrf_token']) ?>">
-        <input type="hidden" name="id" value="<?= e($id) ?>">
-        <p>
-            <label for="customer_name">Customer Name</label><br>
-            <input id="customer_name" name="customer_name" type="text" maxlength="100" required
-                value="<?= e($values['customer_name']) ?>">
-        </p>
+            <?php if ($errors): ?>
+                <ul class="errors" role="alert">
+                    <?php foreach ($errors as $error): ?>
+                        <li><?= e($error) ?></li>
+                    <?php endforeach; ?>
+                </ul>
+            <?php endif; ?>
 
-        <p>
-            <label for="vehicle_plate">Vehicle Plate</label><br>
-            <input id="vehicle_plate" name="vehicle_plate" type="text" maxlength="20" required
-                value="<?= e($values['vehicle_plate']) ?>">
-        </p>
+            <p class="hint" id="date-hint" aria-live="polite">Use real calendar dates. The return date must be later.</p>
+            <form method="post" action="edit.php">
+                <input type="hidden" name="csrf_token" value="<?= e($_SESSION['csrf_token']) ?>">
+                <input type="hidden" name="id" value="<?= e($id) ?>">
+                <p>
+                    <label for="customer_name">Customer Name</label><br>
+                    <input id="customer_name" name="customer_name" type="text" maxlength="100" required
+                        value="<?= e($values['customer_name']) ?>">
+                </p>
 
-        <p>
-            <label for="rental_start">Rental Start</label><br>
-            <input id="rental_start" name="rental_start" type="date" required
-                value="<?= e($values['rental_start']) ?>">
-        </p>
+                <p>
+                    <label for="vehicle_plate">Vehicle Plate</label><br>
+                    <input id="vehicle_plate" name="vehicle_plate" type="text" maxlength="20" required
+                        value="<?= e($values['vehicle_plate']) ?>">
+                </p>
 
-        <p>
-            <label for="return_date">Return Date</label><br>
-            <input id="return_date" name="return_date" type="date" required
-                value="<?= e($values['return_date']) ?>">
-        </p>
+                <p>
+                    <label for="rental_start">Rental Start</label><br>
+                    <input id="rental_start" name="rental_start" type="date" required
+                        value="<?= e($values['rental_start']) ?>">
+                </p>
 
-        <button type="submit">Save Changes</button>
-    </form>
+                <p>
+                    <label for="return_date">Return Date</label><br>
+                    <input id="return_date" name="return_date" type="date" required
+                        value="<?= e($values['return_date']) ?>">
+                </p>
 
-    <p><a href="index.php">Cancel</a></p>
+                <button type="submit">Save Changes</button>
+            </form>
+
+            <p><a href="index.php">Cancel</a></p>
+        </div>
+        <details class="switcher">
+            <summary>Switch case study</summary>
+            <ul>
+                <li><a href="https://2450121.techxp.me/case-studies/equipment-system/index.php">Equipment</a></li>
+                <li><a href="https://2450121.techxp.me/case-studies/activity-registration-system/index.php">Activities</a></li>
+                <li><a href="https://2450121.techxp.me/case-studies/employee-system/index.php">Employees</a></li>
+                <li><span aria-current="page">Vehicle rentals</span></li>
+                <li><a href="https://2450121.techxp.me/case-studies/service-system/index.php">Services</a></li>
+            </ul>
+        </details>
+    </main>
+
+    <footer>
+        <div class="shell">Coursework demo &middot; <a href="https://2450121.techxp.me/">Back to compilation</a></div>
+    </footer>
 </body>
 </html>
