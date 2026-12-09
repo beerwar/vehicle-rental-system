@@ -13,7 +13,7 @@ $records = $pdo->query('SELECT * FROM rentals ORDER BY id DESC')->fetchAll();
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Vehicle Rental Information System</title>
     <link rel="stylesheet" href="vendor/bootstrap-5.3.3.min.css">
-    <link rel="stylesheet" href="css/style.css?v=bootstrap-20261209">
+    <link rel="stylesheet" href="css/style.css?v=portfolio-20261209">
     <script src="js/main.js" defer></script>
 </head>
 <body>
@@ -100,7 +100,7 @@ $records = $pdo->query('SELECT * FROM rentals ORDER BY id DESC')->fetchAll();
     </main>
 
     <footer>
-        <div class="shell">Coursework demo &middot; <a href="https://2450121.techxp.me/">Back to compilation</a></div>
+        <div class="shell">Coursework demo &middot; <a href="https://2450121.techxp.me/">My website</a> &middot; <a href="https://github.com/beerwar/vehicle-rental-system">Source repository</a> &middot; <a href="https://github.com/beerwar">GitHub profile</a></div>
     </footer>
 </body>
 </html>

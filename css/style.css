@@ -533,3 +533,37 @@ footer {
         padding-top: 3px;
     }
 }
+
+/* Shared teal and burnt-orange palette */
+:root {
+    --paper: #f7f4ed;
+    --ink: #143f42;
+    --muted: #4b6264;
+    --line: #cdd8d3;
+    --accent: #a54524;
+    --panel: #e4efea;
+    --white: #fffdfa;
+}
+
+.topbar {
+    border-bottom-color: #bf7654;
+}
+
+.topbar nav a:hover,
+.topbar nav a[aria-current="page"] {
+    background: #25565a;
+    border-color: #92aeaa;
+}
+
+.button,
+button[type="submit"] {
+    --bs-btn-hover-bg: #25565a;
+    --bs-btn-hover-border-color: #25565a;
+    --bs-btn-active-bg: #25565a;
+    --bs-btn-active-border-color: #25565a;
+}
+
+.table-wrap .table {
+    --bs-table-striped-bg: #f0f5f1;
+    --bs-table-hover-bg: #e4efea;
+}
